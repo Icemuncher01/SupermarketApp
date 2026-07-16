@@ -49,7 +49,7 @@ const upload = multer({ storage: storage });
 // =======================
 app.get('/', (req, res) => {
     const sql = 'SELECT * FROM products';
-    connection.query(sql, (error, results) => {
+    db.query(sql, (error, results) => {
         if (error) {
             console.error(error);
             return res.send('Error retrieving products');
@@ -64,7 +64,7 @@ app.get('/', (req, res) => {
 app.get('/product/:id', (req, res) => {
     const productId = req.params.id;
     const sql = 'SELECT * FROM products WHERE productId = ?';
-    connection.query(sql, [productId], (error, results) => {
+    db.query(sql, [productId], (error, results) => {
         if (error) return res.send('Error retrieving product');
         if (results.length > 0) {
             res.render('product', { product: results[0] });
@@ -88,7 +88,7 @@ app.post('/addProduct', upload.single('image'), (req, res) => {
         image = req.file.filename;
     }
     const sql = 'INSERT INTO products (productName, quantity, price, image) VALUES (?, ?, ?, ?)';
-    connection.query(sql, [name, quantity, price, image], (error) => {
+    db.query(sql, [name, quantity, price, image], (error) => {
         if (error) {
             console.error(error);
             return res.send('Error adding product');
@@ -103,7 +103,7 @@ app.post('/addProduct', upload.single('image'), (req, res) => {
 app.get('/editProduct/:id', (req, res) => {
     const productId = req.params.id;
     const sql = 'SELECT * FROM products WHERE productId = ?';
-    connection.query(sql, [productId], (error, results) => {
+    db.query(sql, [productId], (error, results) => {
         if (error) return res.send('Error retrieving product');
         if (results.length > 0) {
             res.render('editProduct', { product: results[0] });
@@ -121,7 +121,7 @@ app.post('/editProduct/:id', upload.single('image'), (req, res) => {
         image = req.file.filename;
     }
     const sql = 'UPDATE products SET productName = ?, quantity = ?, price = ?, image = ? WHERE productId = ?';
-    connection.query(sql, [name, quantity, price, image, productId], (error) => {
+    db.query(sql, [name, quantity, price, image, productId], (error) => {
         if (error) {
             console.error(error);
             return res.send('Error updating product');
@@ -136,7 +136,7 @@ app.post('/editProduct/:id', upload.single('image'), (req, res) => {
 app.get('/deleteProduct/:id', (req, res) => {
     const productId = req.params.id;
     const sql = 'DELETE FROM products WHERE productId = ?';
-    connection.query(sql, [productId], (error) => {
+    db.query(sql, [productId], (error) => {
         if (error) {
             console.error(error);
             return res.send('Error deleting product');
