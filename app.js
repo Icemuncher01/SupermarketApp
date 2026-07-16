@@ -148,6 +148,6 @@ app.get('/deleteProduct/:id', (req, res) => {
 // =======================
 // START SERVER
 // =======================
-app.listen(4000, () => {
+app.listen(3000, () => {
     console.log('Server running at http://localhost:3000');
 });
