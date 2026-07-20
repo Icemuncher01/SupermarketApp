@@ -20,7 +20,7 @@ const db = mysql.createConnection({
     user: 'c237_006',
     password: 'c237006@2026!',
     database: 'c237_006_l20_team1',
-    ssl: {}
+    ssl: { rejectUnauthorized: false }
 });
 
 db.connect((err) => {
@@ -48,7 +48,7 @@ const upload = multer({ storage: storage });
 // HOME PAGE
 // =======================
 app.get('/', (req, res) => {
-    const sql = 'SELECT * FROM products';
+    const sql = 'SELECT productId, productName, quantity, CAST(price AS DOUBLE) AS price, image FROM products';
     db.query(sql, (error, results) => {
         if (error) {
             console.error(error);
@@ -63,7 +63,7 @@ app.get('/', (req, res) => {
 // =======================
 app.get('/product/:id', (req, res) => {
     const productId = req.params.id;
-    const sql = 'SELECT * FROM products WHERE productId = ?';
+    const sql = 'SELECT productId, productName, quantity, CAST(price AS DOUBLE) AS price, image FROM products WHERE productId = ?';
     db.query(sql, [productId], (error, results) => {
         if (error) return res.send('Error retrieving product');
         if (results.length > 0) {
@@ -102,7 +102,7 @@ app.post('/addProduct', upload.single('image'), (req, res) => {
 // =======================
 app.get('/editProduct/:id', (req, res) => {
     const productId = req.params.id;
-    const sql = 'SELECT * FROM products WHERE productId = ?';
+    const sql = 'SELECT productId, productName, quantity, CAST(price AS DOUBLE) AS price, image FROM products WHERE productId = ?';
     db.query(sql, [productId], (error, results) => {
         if (error) return res.send('Error retrieving product');
         if (results.length > 0) {
